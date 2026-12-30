@@ -39,7 +39,7 @@ By participating in this project you agree to treat everyone with respect and pr
    ```
 3. **Create a branch** for your work:
    ```bash
-   git checkout -b feat/openai-embedder
+   git checkout -b docs/update-guidance
    ```
 
 For an introduction to the framework and its components, see the [Getting Started guide](docs/getting-started.md).
@@ -198,14 +198,9 @@ The constraint does not change the package's runtime dependency requirements.
 
 ## Good First Issues
 
-Not sure where to start? Check the curated backlog in [`.github/GOOD_FIRST_ISSUES.md`](.github/GOOD_FIRST_ISSUES.md). Each issue includes:
-
-- A clear description and motivation
-- Acceptance criteria
-- Which files to create or modify
-- Useful resources and references
-
-Browse issues on GitHub: [good first issue](https://github.com/adaumsilva/RAG-framework/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
+Not sure where to start? See [`.github/GOOD_FIRST_ISSUES.md`](.github/GOOD_FIRST_ISSUES.md)
+for how to find and claim a current issue. The issue itself contains its
+description, acceptance criteria, and any discussion or linked work.
 
 ---
 

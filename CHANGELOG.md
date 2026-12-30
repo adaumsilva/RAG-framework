@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `Retriever` implementations now expose `__len__()` and `clear()`; this is a breaking requirement for third-party retrievers (closes #46).
+- Refresh the roadmap, contribution guidance, examples, and source docstrings to reflect available integrations and current issues (closes #31).
 
 ### Fixed
 - Repair the Getting Started guide's Markdown formatting and link it from the README and contributor guide (closes #30).
@@ -45,7 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Enforce LF line endings with `.gitattributes` across platforms while keeping PNG files binary (closes #48).
 - `InMemoryRetriever.retrieve()` now returns an empty list for non-positive `top_k` values and raises `RetrieverError` for non-integer or boolean `top_k` values (closes #23).
 - `InMemoryRetriever` now raises `RetrieverError` for invalid vectors and dimension mismatches, validates complete batches before updating stored data, and treats empty batches as a no-op. Vector validation and normalization are shared with `FAISSRetriever` (closes #26).
-### Fixed
+
 - Optimize `InMemoryRetriever.add()` to normalize only newly added vectors and avoid rebuilding the full matrix on every call (closes #27).
 
 ## [0.2.0] - 2026-09-19

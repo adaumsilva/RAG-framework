@@ -18,8 +18,8 @@ class InMemoryRetriever(Retriever):
     """A simple retriever that stores chunks in RAM and ranks by cosine similarity.
 
     Suitable for small corpora and quick experiments. For large-scale use,
-    swap this out with a FAISS or ChromaDB retriever (see
-    ``.github/GOOD_FIRST_ISSUES.md``).
+    swap this out with a FAISS or ChromaDB retriever. For other
+    integrations, see https://github.com/adaumsilva/RAG-framework/issues.
     """
 
     def __init__(self) -> None:

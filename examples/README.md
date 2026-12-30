@@ -21,6 +21,7 @@ matches = retriever.retrieve([0.9, 0.1], top_k=1)
 |------|-------------|
 | [basic_rag.py](basic_rag.py) | End-to-end pipeline using only built-in components (no API key needed) |
 | [basic_rag.ipynb](basic_rag.ipynb) | Interactive Jupyter notebook covering the complete RAG pipeline |
+| [openai_rag.py](openai_rag.py) | End-to-end pipeline using `OpenAIEmbedder` and `OpenAIGenerator` (requires `OPENAI_API_KEY`) |
 | [anthropic_generator.py](anthropic_generator.py) | End-to-end pipeline using `AnthropicGenerator` (requires `ANTHROPIC_API_KEY`) |
 
 ## Running the examples
@@ -97,3 +98,10 @@ with OpenAIEmbedder() as embedder:
 The embedder batches by item and token limits, preserves input order, and also
 provides `await embedder.aembed(texts)` for asynchronous use. Close the client
 with `close()` / `aclose()` or use the corresponding context manager.
+
+These integrations are already implemented: see the completed issues for
+[OpenAI embeddings (#6)](https://github.com/adaumsilva/RAG-framework/issues/6),
+[OpenAI generation (#8)](https://github.com/adaumsilva/RAG-framework/issues/8),
+and [Anthropic generation (#20)](https://github.com/adaumsilva/RAG-framework/issues/20).
+For runnable usage, see [openai_rag.py](openai_rag.py) and
+[anthropic_generator.py](anthropic_generator.py).

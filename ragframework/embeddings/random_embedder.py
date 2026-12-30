@@ -15,8 +15,8 @@ class RandomEmbedder(Embedder):
     pipeline plumbing will work correctly.
 
     Replace this with :class:`OpenAIEmbedder` or
-    :class:`HuggingFaceEmbedder` for real use-cases (see
-    ``.github/GOOD_FIRST_ISSUES.md``).
+    :class:`HuggingFaceEmbedder` for real use-cases. For other
+    integrations, see https://github.com/adaumsilva/RAG-framework/issues.
 
     Args:
         dim: Dimensionality of the produced vectors (default: 384).

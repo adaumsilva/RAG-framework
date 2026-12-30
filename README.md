@@ -28,42 +28,16 @@ A modular, extensible Python framework for building **Retrieval-Augmented Genera
 ## Architecture
 
 ```
-                     ┌─────────────────────────────────────┐
-                     │            RAGPipeline               │
-                     └─────────────┬───────────────────────┘
-                                   │
-          ┌────────────────────────┼─────────────────────────┐
-          │                        │                         │
-          ▼                        ▼                         ▼
-  ┌───────────────┐       ┌──────────────┐         ┌──────────────────┐
-  │ DocumentLoader│──────▶│  TextChunker │──────┐  │                  │
-  └───────────────┘       └──────────────┘      │  │                  │
-  (TextFileLoader,        (FixedSizeChunker,     │  │                  │
-   MarkdownLoader,         SentenceChunker,      │  │                  │
-   PDFLoader*, …)          SemanticChunker*)     │  │                  │
-                                                 ▼  │                  │
-                                          ┌──────────────┐             │
-                                          │   Embedder   │             │
-                                          └──────┬───────┘             │
-                                                 │  (RandomEmbedder,   │
-                                                 │   OpenAIEmbedder*,  │
-                                                 │   HFEmbedder*)      │
-                                                 ▼                     │
-                                          ┌──────────────┐             │
-                                          │  Retriever   │             │
-                                          └──────┬───────┘             │
-                                                 │  (InMemoryRetriever,│
-                                                 │   FAISSRetriever*,  │
-                                                 │   ChromaRetriever*) │
-                                                 ▼                     │
-                                          ┌──────────────┐             │
-                                          │  Generator   │◀────────────┘
-                                          └──────────────┘
-                                    (EchoGenerator,
-                                     OpenAIGenerator*,
-                                     AnthropicGenerator*)
+                        RAGPipeline
+                             │
+  DocumentLoader → TextChunker → Embedder → Retriever → Generator
 
-  * = open contribution opportunity — see .github/GOOD_FIRST_ISSUES.md
+  Loaders:    TextFileLoader, MarkdownLoader, PDFLoader, DocxLoader,
+              DirectoryLoader, HTMLLoader, CSVLoader, JSONLLoader
+  Chunkers:   FixedSizeChunker, SentenceChunker, RecursiveChunker, TokenChunker
+  Embedders:  RandomEmbedder, OpenAIEmbedder, HuggingFaceEmbedder
+  Retrievers: InMemoryRetriever, FAISSRetriever, ChromaRetriever
+  Generators: EchoGenerator, OpenAIGenerator, AnthropicGenerator
 ```
 
 Optional reranking is supported between retrieval and generation via `Reranker`; `CrossEncoderReranker` uses the existing `[huggingface]` extra.
@@ -208,11 +182,13 @@ That's it — plug `MyEmbedder()` into `RAGPipeline` and everything else stays t
 
 ## Roadmap
 
-Community contributions are the engine that drives this roadmap. Pick up a [Good First Issue](.github/GOOD_FIRST_ISSUES.md) and open a PR!
+Community contributions are the engine that drives this roadmap. The entries below
+are completed work; for available tasks, browse the [open good first issues](https://github.com/adaumsilva/RAG-framework/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+See the [contributor guide](.github/GOOD_FIRST_ISSUES.md) before claiming an issue.
 
 | Priority | Item | Status |
 |----------|------|--------|
-| High | DOCX document loader ([#2](https://github.com/adaumsilva/RAG-framework/issues/2)) | Done (0.4.0) |
+| High | DOCX document loader ([#2](https://github.com/adaumsilva/RAG-framework/issues/2)) | Done (0.3.0) |
 | High | OpenAI embeddings integration ([#6](https://github.com/adaumsilva/RAG-framework/issues/6)) | Done (0.4.0) |
 | High | PDF document loader ([#1](https://github.com/adaumsilva/RAG-framework/issues/1)) | Done (0.2.0) |
 | High | HuggingFace Sentence Transformers embedder ([#7](https://github.com/adaumsilva/RAG-framework/issues/7)) | Done (0.2.0) |
