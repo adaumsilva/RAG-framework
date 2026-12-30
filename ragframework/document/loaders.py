@@ -1,8 +1,8 @@
 """Built-in document loaders.
 
-These loaders handle plain text, Markdown, PDF, and DOCX files.
-For HTML and other formats see the open issues in
-`.github/GOOD_FIRST_ISSUES.md`.
+These loaders handle plain text, Markdown, PDF, DOCX, and directories.
+For HTML, CSV, and JSONL loading, see the other modules in this package.
+For proposed formats, see https://github.com/adaumsilva/RAG-framework/issues.
 """
 
 from __future__ import annotations

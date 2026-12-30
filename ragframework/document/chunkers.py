@@ -1,7 +1,8 @@
 """Built-in text chunkers.
 
-These chunkers have zero external dependencies. For semantic or
-recursive chunking strategies, see `.github/GOOD_FIRST_ISSUES.md`.
+These chunkers include fixed-size, sentence, recursive, and token-based
+strategies; token-based chunking needs the ``[tokens]`` extra.
+For proposed strategies, see https://github.com/adaumsilva/RAG-framework/issues.
 """
 
 from __future__ import annotations
